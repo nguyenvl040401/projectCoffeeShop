@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De.Lab - COFFEE AND TEA HOUSE</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        playfair: ["Playfair Display", "serif"],
+                        inter: ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Mobile Menu Animation */
+        .mobile-link {
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        #mobileMenu.active .mobile-link {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Pagination Style */
+        .page-btn.active {
+            background-color: #78350f;
+            color: white;
+            border-color: #78350f;
+        }
+    </style>
+</head>
+
+<body class="font-inter bg-gray-50 text-gray-900">
+
+    <nav class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-400 to-yellow-400 shadow-inner"></div>
+                <span class="font-playfair font-bold text-2xl text-amber-900 tracking-tight">De.Lab</span>
+            </div>
+
+            <div class="hidden md:flex gap-8 text-sm font-semibold text-amber-900/70" id="navMenu"></div>
+
+            <button id="mobileMenuBtn" class="md:hidden text-2xl p-2 text-amber-900">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobileMenu"
+        class="fixed inset-0 bg-amber-950/98 backdrop-blur-2xl hidden flex-col z-[100] opacity-0 transition-all duration-500">
+        <div class="flex justify-between items-center px-8 py-6 border-b border-white/10">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-orange-400"></div>
+                <span class="font-playfair text-white text-xl font-bold">De.Lab</span>
+            </div>
+            <button id="closeMobileMenu"
+                class="text-white text-4xl hover:rotate-90 transition-transform">&times;</button>
+        </div>
+
+        <div class="flex-1 flex flex-col justify-center px-10 gap-8">
+            <p class="text-amber-500/50 text-xs tracking-[0.3em] uppercase font-bold">Khám phá</p>
+            <nav class="flex flex-col gap-6" id="mobileNavLinks"></nav>
+        </div>
+
+        <div class="px-10 py-12 bg-white/5">
+            <p class="text-amber-200/60 text-sm mb-4">Ghé thăm chúng mình tại Biên Hòa</p>
+            <div class="flex gap-6 text-white text-xl">
+                <i class="fab fa-facebook"></i><i class="fab fa-instagram"></i><i class="fab fa-tiktok"></i>
+            </div>
+        </div>
+    </div>
+
+    <section class="relative h-[60vh] flex items-center justify-center text-white text-center">
+        <div
+            class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1559496417-e7f25cb247f3?q=80&w=2000')] bg-cover bg-center">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-amber-900/80"></div>
+        <div class="relative z-10 max-w-3xl px-6">
+            <div
+                class="bg-white/20 backdrop-blur-md px-4 py-1 rounded-full inline-block text-xs mb-6 tracking-widest uppercase border border-white/30">
+                Since 2024 • Biên Hòa</div>
+            <h1 class="font-playfair text-6xl md:text-8xl mb-2 font-bold">De.Lab</h1>
+            <h2 class="font-playfair text-xl md:text-2xl mb-6 text-orange-200 tracking-[0.4em]">COFFEE AND TEA HOUSE
+            </h2>
+        </div>
+    </section>
+
+    <section class="py-20 reveal" id="menuSection"></section>
+
+    <section id="space" class="py-20 bg-amber-950 text-white overflow-hidden reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <p class="text-orange-400 text-sm font-bold tracking-widest uppercase mb-2">Vibe</p>
+                    <h2 class="font-playfair text-4xl md:text-5xl">Không Gian</h2>
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="prevSlide()"
+                        class="w-12 h-12 border border-white/20 rounded-full hover:bg-white hover:text-amber-900 transition text-xl">‹</button>
+                    <button onclick="nextSlide()"
+                        class="w-12 h-12 border border-white/20 rounded-full hover:bg-white hover:text-amber-900 transition text-xl">›</button>
+                </div>
+            </div>
+            <div class="relative h-[400px] md:h-[600px]">
+                <div id="spaceSlider" class="flex items-center gap-6 transition-transform duration-700 ease-out h-full">
+                </div>
+            </div>
+            <div id="dots" class="flex justify-center gap-3 mt-8"></div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white reveal" id="teamSection"></section>
+
+    <section class="bg-amber-900 text-white py-20 reveal" id="contactSection"></section>
+
+    <div id="imageModal" class="fixed inset-0 bg-black/95 hidden items-center justify-center z-[100] p-4">
+        <img id="modalImg" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl border-4 border-white/10">
+    </div>
+
+    <script>
+        // --- DỮ LIỆU ---
+        const menuData = [
+            { name: "Trà Lái Đắc Thơm", desc: "Thơm tươi, đác rim giòn", price: "33.000đ", img: "https://images.unsplash.com/photo-1544787210-2211d44b5072?w=600" },
+            { name: "Trà Xoài Macchiato", desc: "Xoài tươi, lớp kem béo", price: "35.000đ", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600" },
+            { name: "Trà Sữa Ô Long", desc: "Đậm vị trà truyền thống", price: "30.000đ", img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600" },
+            { name: "Cà Phê Muối", desc: "Đặc sản đậm đà", price: "29.000đ", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600" },
+            { name: "Trà Dâu Tằm", desc: "Mứt dâu tằm nhà làm", price: "32.000đ", img: "https://images.unsplash.com/photo-1597403491447-3ab08f8e44dc?w=600" },
+            { name: "Bạc Xỉu Cốt Dừa", desc: "Thơm mùi dừa béo ngậy", price: "35.000đ", img: "https://images.unsplash.com/photo-1525203135335-74d272fc8d9c?w=600" },
+            { name: "Hồng Trà Cam Sả", desc: "Thanh lọc cơ thể", price: "28.000đ", img: "https://images.unsplash.com/photo-1544787210-2211d44b5072?w=600" },
+            { name: "Trà Đào Cam Sả", desc: "Best seller của quán", price: "33.000đ", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600" },
+            // Món trang 2
+            { name: "Trà Việt Quất", desc: "Vị chua ngọt tự nhiên", price: "35.000đ", img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600" },
+            { name: "Matcha Latte", desc: "Bột trà xanh Nhật Bản", price: "38.000đ", img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600" }
+        ];
+
+        const navLinks = [
+            { id: "01", name: "Menu", link: "#menuSection" },
+            { id: "02", name: "Không Gian", link: "#space" },
+            { id: "03", name: "Đội Ngũ", link: "#teamSection" },
+            { id: "04", name: "Liên Hệ", link: "#contactSection" }
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 8;
+
+        // --- HÀM RENDER ---
+        function initApp() {
+            renderNav();
+            renderMenu(1);
+            renderSlider();
+            renderTeam();
+            renderContact();
+            setupMobileMenu();
+            setupReveal();
+        }
+        setInterval(() => {
+            nextSlide();
+        }, 3000);
+
+        function renderNav() {
+            const navHTML = navLinks.map(l => `<a href="${l.link}" class="hover:text-orange-500 transition">${l.name}</a>`).join("");
+            document.getElementById("navMenu").innerHTML = navHTML;
+
+            const mobileHTML = navLinks.map(l => `
+                <a href="${l.link}" class="mobile-link text-4xl font-playfair text-white hover:text-orange-400 flex items-center gap-4">
+                    <span class="text-sm font-inter text-amber-500/50">${l.id}</span> ${l.name}
+                </a>`).join("");
+            document.getElementById("mobileNavLinks").innerHTML = mobileHTML;
+        }
+
+        function renderMenu(page) {
+            currentPage = page;
+            const start = (page - 1) * itemsPerPage;
+            const paginatedItems = menuData.slice(start, start + itemsPerPage);
+
+            const container = document.getElementById("menuSection");
+            container.innerHTML = `
+                <div class="max-w-7xl mx-auto px-4 md:px-6">
+                    <div class="text-center mb-12">
+                        <p class="text-orange-600 font-bold tracking-[0.2em] text-xs uppercase mb-2">Signature</p>
+                        <h2 class="font-playfair text-4xl text-amber-900">Thực Đơn De.Lab</h2>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-8">
+                        ${paginatedItems.map(item => `
+                            <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 group border border-gray-100">
+                                <div class="relative aspect-square overflow-hidden">
+                                    <img src="${item.img}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                                    <div class="absolute top-2 right-2 bg-white/90 backdrop-blur px-2 py-1 rounded-lg text-[10px] font-bold text-amber-900 shadow-sm">Hot 🔥</div>
+                                </div>
+                                <div class="p-3 md:p-5">
+                                    <h3 class="font-bold text-gray-800 text-sm md:text-lg line-clamp-1 group-hover:text-orange-600 transition">${item.name}</h3>
+                                    <p class="text-gray-400 text-[10px] md:text-sm mt-1 mb-3 line-clamp-1">${item.desc}</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-orange-600 font-black text-sm md:text-xl">${item.price}</span>
+                                        <button class="w-8 h-8 rounded-full bg-amber-50 text-amber-900 flex items-center justify-center hover:bg-amber-900 hover:text-white transition"><i class="fa-solid fa-plus text-[10px]"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join("")}
+                    </div>
+                    <div id="pagination" class="flex justify-center gap-3 mt-12"></div>
+                </div>`;
+            renderPagination();
+        }
+
+        function renderPagination() {
+            const totalPages = Math.ceil(menuData.length / itemsPerPage);
+            const container = document.getElementById("pagination");
+            if (totalPages <= 1) return;
+
+            let html = "";
+            for (let i = 1; i <= totalPages; i++) {
+                html += `
+                    <button onclick="changePage(${i})" 
+                        class="page-btn w-10 h-10 rounded-full border border-gray-200 font-bold transition-all ${currentPage === i ? 'active' : 'bg-white text-gray-400 hover:border-amber-900'}">
+                        ${i}
+                    </button>`;
+            }
+            container.innerHTML = html;
+        }
+
+        window.changePage = (p) => {
+            renderMenu(p);
+            document.getElementById('menuSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- TIỆN ÍCH KHÁC (Slider, Team, Modal...) ---
+        function setupMobileMenu() {
+            const btn = document.getElementById("mobileMenuBtn");
+            const menu = document.getElementById("mobileMenu");
+            const close = document.getElementById("closeMobileMenu");
+
+            const toggle = (show) => {
+                if (show) {
+                    menu.classList.remove("hidden");
+                    setTimeout(() => { menu.classList.add("active", "opacity-100"); }, 10);
+                } else {
+                    menu.classList.remove("active", "opacity-100");
+                    setTimeout(() => { menu.classList.add("hidden"); }, 500);
+                }
+            };
+            btn.onclick = () => toggle(true);
+            close.onclick = () => toggle(false);
+            menu.querySelectorAll("a").forEach(a => a.onclick = () => toggle(false));
+        }
+
+        function renderSlider() {
+            const imgs = [
+                "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200",
+                "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200",
+                "https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1200",
+                "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200",
+                "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200",
+                "https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1200"
+            ];
+
+            const slider = document.getElementById("spaceSlider");
+            // Thêm bản sao của ảnh đầu tiên vào cuối mảng
+            const displayImgs = [...imgs, imgs[0]];
+
+            slider.innerHTML = displayImgs.map((img, i) => `
+        <div class="space-slide flex-[0_0_90%] md:flex-[0_0_70%] h-full transition-all duration-700">
+            <img src="${img}" class="w-full h-full object-cover rounded-[2rem] shadow-2xl cursor-pointer" onclick="openModal('${img}')">
+        </div>`).join("");
+
+            // Dot vẫn giữ nguyên số lượng là 3
+            document.getElementById("dots").innerHTML = imgs.map((_, i) =>
+                `<div class="dot w-3 h-3 rounded-full bg-white/20 cursor-pointer transition" onclick="goToSlide(${i})"></div>`
+            ).join("");
+
+            updateSlider();
+        }
+
+        let slideIdx = 0;
+        function updateSlider() {
+            const slider = document.getElementById("spaceSlider");
+            const slides = document.querySelectorAll(".space-slide");
+            const width = slides[0].offsetWidth + 24;
+            slider.style.transform = `translateX(-${slideIdx * width}px)`;
+            slides.forEach((s, i) => s.style.opacity = i === slideIdx ? "1" : "0.3");
+            document.querySelectorAll(".dot").forEach((d, i) => d.style.background = i === slideIdx ? "#fbbf24" : "rgba(255,255,255,0.2)");
+        }
+
+        let isTransitioning = false;
+
+        window.nextSlide = () => {
+            if (isTransitioning) return;
+            const slides = document.querySelectorAll(".space-slide");
+            const totalOriginalSlides = slides.length - 1; // Không tính bản sao
+
+            slideIdx++;
+            updateSlider();
+
+            // Nếu đang ở ảnh bản sao (vị trí cuối cùng)
+            if (slideIdx === totalOriginalSlides) {
+                isTransitioning = true;
+                setTimeout(() => {
+                    const slider = document.getElementById("spaceSlider");
+                    // Tắt hiệu ứng mượt
+                    slider.style.transition = "none";
+                    // Nhảy về 0 ngay lập tức
+                    slideIdx = 0;
+                    const width = slides[0].offsetWidth + 24;
+                    slider.style.transform = `translateX(0px) `;
+
+                    // Bật lại hiệu ứng sau khi nhảy xong
+                    setTimeout(() => {
+                        slider.style.transition = "transform 0.7s ease-out";
+                        isTransitioning = false;
+                    }, 50);
+                }, 700); // 700ms khớp với thời gian duration trong CSS
+            }
+        };
+        function updateSlider() {
+            const slider = document.getElementById("spaceSlider");
+            const slides = document.querySelectorAll(".space-slide");
+            const width = slides[0].offsetWidth + 24;
+
+            slider.style.transform = `translateX(-${slideIdx * width}px)`;
+
+            // Cập nhật Dot (chỉ sáng từ 0-2)
+            const dotIdx = slideIdx % (slides.length - 1);
+            document.querySelectorAll(".dot").forEach((d, i) => {
+                d.style.background = i === dotIdx ? "#fbbf24" : "rgba(255,255,255,0.2)";
+            });
+        }
+        window.prevSlide = () => { slideIdx = (slideIdx - 1 + 3) % 3; updateSlider(); };
+        window.goToSlide = (i) => { slideIdx = i; updateSlider(); };
+
+        function renderTeam() {
+            const team = [
+                { name: "Chị Lan", role: "Founder / Barista", img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400" },
+                { name: "Anh Minh", role: "Pha chế chính", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400" },
+                { name: "Em Hương", role: "Phục vụ", img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400" },
+                { name: "Anh Tuấn", role: "Quản lý", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400" }
+            ];
+            document.getElementById("teamSection").innerHTML = `
+                <div class="max-w-7xl mx-auto px-6">
+                    <h2 class="font-playfair text-4xl text-center text-amber-900 mb-16 underline decoration-orange-400 underline-offset-8">Đội Ngũ De.Lab</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-12">
+                        ${team.map(m => `
+                            <div class="text-center group">
+                                <div class="relative overflow-hidden rounded-full aspect-square mb-6 border-4 border-amber-50 group-hover:border-orange-200 transition-all duration-500 shadow-lg">
+                                    <img src="${m.img}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                                </div>
+                                <p class="font-bold text-lg text-gray-800">${m.name}</p>
+                                <p class="text-orange-500 text-xs font-bold uppercase mt-1">${m.role}</p>
+                            </div>`).join("")}
+                    </div>
+                </div>`;
+        }
+
+        function renderContact() {
+            document.getElementById("contactSection").innerHTML = `
+                <div class="max-w-3xl mx-auto px-6 text-center">
+                    <h2 class="font-playfair text-4xl mb-6 font-bold">Kết Nối Với Chúng Mình</h2>
+                    <p class="text-amber-100/70 mb-10">Số 123, Đường Trà Sữa, Biên Hòa, Đồng Nai</p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4 mb-12">
+                        <a href="#" class="bg-white text-amber-900 px-10 py-4 rounded-full font-black hover:scale-105 transition shadow-xl">📍 CHỈ ĐƯỜNG</a>
+                        <a href="#" class="bg-orange-500 text-white px-10 py-4 rounded-full font-black hover:scale-105 transition shadow-xl">📞 0912 345 678</a>
+                    </div>
+                    <p class="italic text-sm opacity-50">"Hạnh phúc là khi được ngồi lại cùng nhau bên ly trà thơm."</p>
+                </div>`;
+        }
+
+        window.openModal = (src) => {
+            const modal = document.getElementById("imageModal");
+            document.getElementById("modalImg").src = src;
+            modal.classList.replace("hidden", "flex");
+            modal.onclick = () => modal.classList.replace("flex", "hidden");
+        };
+
+        function setupReveal() {
+            const reveal = () => {
+                document.querySelectorAll(".reveal").forEach(el => {
+                    if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add("active");
+                });
+            };
+            window.onscroll = reveal;
+            reveal();
+        }
+
+        document.addEventListener("DOMContentLoaded", initApp);
+    </script>
+</body>
+
+</html>
